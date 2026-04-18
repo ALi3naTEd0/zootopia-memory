@@ -1,0 +1,18 @@
+{
+  "name": "Memoria Zootopia",
+  "short_name": "Zootopia",
+  "description": "Juego de memoria con personajes de Zootopia",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fef3c7",
+  "theme_color": "#ea580c",
+  "icons": [
+    {
+      "src": "/characters/judy.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
