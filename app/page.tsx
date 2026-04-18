@@ -337,40 +337,42 @@ export default function Home() {
                     <span style={{ fontSize: '1.5rem' }}>🌿</span>
                   </div>
 
-                  {/* Front */}
-                  <div
-                    className="absolute inset-0 rounded-xl overflow-hidden shadow-md flex flex-col"
-                    style={{
-                      backfaceVisibility: 'hidden',
-                      transform: 'rotateY(180deg)',
-                      outline: card.isMatched ? '3px solid #22c55e' : 'none',
-                      outlineOffset: 2,
-                    }}
-                  >
-                    <div className="flex-1 relative bg-white">
-                      <Image
-                        src={`/characters/${card.characterId}.png`}
-                        alt={card.name}
-                        fill
-                        className="object-contain p-1"
-                        sizes="80px"
-                      />
-                    </div>
+                  {/* Front — only render when card has a character loaded */}
+                  {card.characterId && (
                     <div
-                      className="text-center"
+                      className="absolute inset-0 rounded-xl overflow-hidden shadow-md flex flex-col"
                       style={{
-                        background: card.isMatched ? '#22c55e' : '#ea580c',
-                        padding: '2px 0',
+                        backfaceVisibility: 'hidden',
+                        transform: 'rotateY(180deg)',
+                        outline: card.isMatched ? '3px solid #22c55e' : 'none',
+                        outlineOffset: 2,
                       }}
                     >
-                      <span
-                        className="text-white font-bold"
-                        style={{ fontSize: '0.58rem' }}
+                      <div className="flex-1 relative bg-white">
+                        <Image
+                          src={`/characters/${card.characterId}.png`}
+                          alt={card.name}
+                          fill
+                          className="object-contain p-1"
+                          sizes="80px"
+                        />
+                      </div>
+                      <div
+                        className="text-center"
+                        style={{
+                          background: card.isMatched ? '#22c55e' : '#ea580c',
+                          padding: '2px 0',
+                        }}
                       >
-                        {card.name}
-                      </span>
+                        <span
+                          className="text-white font-bold"
+                          style={{ fontSize: '0.58rem' }}
+                        >
+                          {card.name}
+                        </span>
+                      </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               </button>
             ))}
